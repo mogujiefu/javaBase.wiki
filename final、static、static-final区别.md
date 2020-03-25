@@ -36,7 +36,45 @@ static final：
 
 static修饰的属性强调它们只有一个，final修饰的属性表明是一个常数（创建后不能被修改）。static final修饰的属性表示一旦给值，就不可修改，并且可以通过类名访问。
 
-static final也可以修饰方法，表示该方法不能重写，可以在不new对象的情况下调用
+static final也可以修饰方法，表示该方法不能重写，可以在不new对象的情况下调用。
+
+很多时候会容易把static和final关键字混淆，static作用于成员变量用来表示只保存一份副本，而final的作用是用来保证变量不可变。看下面这个例子：
+```java 
+public class Guatu {
+
+    public final double i = Math.random();
+    public static double j = Math.random();
+
+}
+```
+
+```java
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Guatu guatu1 = new Guatu();
+        Guatu guatu2 = new Guatu();
+
+        System.out.println("第1次，i=" + guatu1.i);
+        System.out.println("第2次，i=" + guatu2.i);
+        System.out.println("第1次，j=" + guatu1.j);
+        System.out.println("第2次，j=" + guatu2.j);
+
+
+    }
+}
+
+```
+在上面结果未输出之前，大家可以猜测一下，2次i，j输出的值是否一致？
+==================================================================
+运行一次，结果：
+第1次，i=0.6650146878074094
+第2次，i=0.48300489987414363
+第1次，j=0.7284162601407699
+第2次，j=0.7284162601407699
+
+运行这段代码就会发现，每次打印的两个j值都是一样的，而i的值却是不同的。
 
 # 4. 为什么需要将Logger对象声明为private static final类型的？
 举例：
